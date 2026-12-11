@@ -1,0 +1,32 @@
+html:not(.igf-reveal) .game_cell.igf-hidden {
+  display: none !important;
+}
+
+html.igf-reveal .game_cell.igf-hidden {
+  opacity: 0.35;
+  outline: 2px dashed #fa5c5c;
+  outline-offset: -2px;
+}
+
+.game_cell.igf-pending {
+  opacity: 0.4;
+}
+
+.game_cell {
+  transition: opacity 0.2s;
+}
+
+#igf-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99999;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(30, 30, 30, 0.92);
+  color: #fff;
+  font: 12px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}

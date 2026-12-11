@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        width: 260px;
+        margin: 12px;
+        font: 13px/1.4 system-ui, sans-serif;
+        color: #222;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0 0 8px;
+        color: #666;
+        font-size: 12px;
+      }
+      textarea {
+        width: 100%;
+        height: 150px;
+        box-sizing: border-box;
+        padding: 6px;
+        font: inherit;
+        resize: vertical;
+      }
+      #status {
+        height: 16px;
+        margin-top: 4px;
+        color: #2a8a2a;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hide these genres and tags</h1>
+    <p>One per line, as written on itch.io. For example: Horror, Visual Novel.</p>
+    <textarea id="list" spellcheck="false"></textarea>
+    <div id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
