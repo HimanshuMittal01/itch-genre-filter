@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check the extension scripts
+        run: |
+          for file in extension/*.js; do
+            node --check "$file"
+          done
+      - name: Check the manifest and the files it points to
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const root = "extension";
+            const m = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+            if (m.manifest_version !== 3) throw new Error("manifest_version must be 3");
+            if (!/^\d+(\.\d+){0,3}$/.test(m.version)) throw new Error("bad version: " + m.version);
+            const files = [
+              ...Object.values(m.icons || {}),
+              ...Object.values((m.action || {}).default_icon || {}),
+              (m.action || {}).default_popup,
+              (m.background || {}).service_worker,
+              ...(m.content_scripts || []).flatMap((c) => [...(c.js || []), ...(c.css || [])]),
+            ].filter(Boolean);
+            const missing = [...new Set(files)].filter((f) => !fs.existsSync(path.join(root, f)));
+            if (missing.length) throw new Error("manifest points to missing files: " + missing.join(", "));
+            console.log("manifest ok, " + new Set(files).size + " referenced files present");
+          '
