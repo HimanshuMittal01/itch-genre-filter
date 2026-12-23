@@ -20,7 +20,7 @@ Not affiliated with or endorsed by itch.io.
 
 ## Install
 
-**From the Chrome Web Store:** link to be added once published.
+**From the Chrome Web Store:** [Genre Filter for itch.io](https://chromewebstore.google.com/detail/genre-filter-for-itchio/ondfenpfpihdbcekenmmnalbpfbfcggh)
 
 **From source:**
 
