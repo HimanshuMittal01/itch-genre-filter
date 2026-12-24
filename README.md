@@ -7,6 +7,8 @@ and search pages.
 
 Not affiliated with or endorsed by itch.io.
 
+![itch.io browse page with the extension on: a small badge in the corner shows that 25 games are hidden](assets/screenshot-hidden.png)
+
 ## Features
 
 - Exclude as many genres and tags as you like
@@ -60,12 +62,6 @@ are dimmed until they are cleared.
 
 The extension collects nothing. Your list and the saved tags stay in your
 browser. See [PRIVACY.md](PRIVACY.md).
-
-## Packaging for the Chrome Web Store
-
-```sh
-cd extension && zip -r ../itch-genre-filter.zip .
-```
 
 ## Contributing
 
